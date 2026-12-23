@@ -1,0 +1,71 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: #123524 radial-gradient(1200px 700px at 50% 30%, #1d5c3a, #0c2a1a);
+  font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  color: #fff; min-height: 100vh; display: grid; place-items: center; overflow: hidden;
+}
+#stage { touch-action: none; user-select: none; -webkit-user-select: none; position: relative; width: min(1280px, 100vw); aspect-ratio: 16 / 9; }
+#game { width: 100%; height: 100%; display: block; border-radius: 14px;
+  box-shadow: 0 24px 70px rgba(0,0,0,.55), 0 0 0 4px rgba(255,255,255,.08); background: #58a447; }
+#hud { position: absolute; inset: 0; pointer-events: none; display: flex;
+  justify-content: space-between; align-items: flex-start; padding: 16px 20px; }
+#hud[hidden], #minimap[hidden] { display: none; }
+#hud-pos { font-size: 54px; font-weight: 900; line-height: 1; text-shadow: 0 3px 0 rgba(0,0,0,.35); }
+#hud-pos span { font-size: 24px; opacity: .8; }
+#hud-lap { font-size: 22px; font-weight: 800; letter-spacing: 1px; text-shadow: 0 2px 0 rgba(0,0,0,.35); }
+#hud-mid { text-align: center; }
+#hud-time { font-size: 30px; font-weight: 900; font-variant-numeric: tabular-nums;
+  text-shadow: 0 2px 0 rgba(0,0,0,.35); }
+#hud-msg { font-size: 26px; font-weight: 900; color: #ffe45e; min-height: 34px;
+  text-shadow: 0 2px 0 rgba(0,0,0,.45); }
+#hud-right { text-align: right; }
+#hud-item { display: inline-grid; place-items: center; width: 72px; height: 72px; font-size: 40px;
+  background: rgba(10,30,20,.55); border: 3px solid rgba(255,255,255,.75); border-radius: 16px; }
+#hud-speed { font-size: 22px; font-weight: 800; margin-top: 6px; text-shadow: 0 2px 0 rgba(0,0,0,.35); }
+#minimap { position: absolute; right: 18px; bottom: 14px; background: rgba(8,28,18,.5);
+  border: 2px solid rgba(255,255,255,.5); border-radius: 12px; }
+#panel { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%);
+  width: min(640px, 92%); background: rgba(9,34,22,.92); border: 3px solid #ffd23f;
+  border-radius: 20px; padding: 26px 32px; text-align: center;
+  box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+#panel[hidden] { display: none; }
+#panel h1 { font-size: 42px; letter-spacing: .5px; color: #ffe45e; text-shadow: 0 3px 0 #b3541e; }
+#panel .sub { margin: 6px 0 14px; opacity: .9; font-weight: 700; }
+#panel-body { font-size: 17px; line-height: 1.55; }
+#panel-body table { margin: 8px auto; border-collapse: collapse; font-size: 18px; }
+#panel-body td { padding: 3px 14px; text-align: left; }
+#panel-body tr.me td { color: #ffe45e; font-weight: 900; }
+#panel-actions { margin: 18px 0 10px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+#panel-actions button { font: inherit; font-size: 20px; font-weight: 900; cursor: pointer;
+  background: linear-gradient(#ffd23f,#ff9f1c); color: #4a2400; border: 0; border-radius: 999px;
+  padding: 12px 30px; box-shadow: 0 5px 0 #b3541e; }
+#panel-actions button:hover, #panel-actions button:focus-visible { filter: brightness(1.08); outline: 3px solid #fff; }
+#panel-actions button.ghost { background: rgba(255,255,255,.14); color: #fff; box-shadow: 0 5px 0 rgba(0,0,0,.4); }
+.keys { font-size: 14px; opacity: .85; line-height: 1.5; }
+.kart-chip { display: inline-block; width: 16px; height: 16px; border-radius: 4px; margin-right: 8px;
+  vertical-align: -2px; border: 2px solid rgba(0,0,0,.35); }
+
+#touch { display: none; }
+@media (pointer: coarse) {
+  #touch { position: absolute; inset: auto 0 0 0; display: flex; justify-content: space-between;
+    padding: 0 14px 64px; pointer-events: none; }
+  .touch-side { display: flex; gap: 10px; pointer-events: auto; }
+  #touch button { width: 64px; height: 64px; border-radius: 50%; border: 2px solid rgba(255,255,255,.7);
+    background: rgba(10,30,20,.5); color: #fff; font: inherit; font-weight: 900; font-size: 14px;
+    touch-action: none; }
+  #touch button:active { background: rgba(255,210,63,.65); color: #4a2400; }
+}
+@media (max-width: 760px) {
+  #hud { padding: 8px 10px; }
+  #hud-pos { font-size: 32px; } #hud-pos span { font-size: 15px; }
+  #hud-lap { font-size: 14px; } #hud-time { font-size: 18px; }
+  #hud-msg { font-size: 16px; min-height: 20px; }
+  #hud-item { width: 48px; height: 48px; font-size: 26px; border-radius: 12px; }
+  #hud-speed { font-size: 14px; }
+  #minimap { width: 110px; height: 88px; right: 8px; bottom: 8px; }
+  #panel { padding: 14px 16px; max-height: 92%; overflow-y: auto; }
+  #panel h1 { font-size: 26px; } #panel-body { font-size: 14px; }
+  #panel-body table { font-size: 14px; }
+  #panel-actions button { font-size: 16px; padding: 9px 20px; }
+  .keys { font-size: 11px; }
+}
